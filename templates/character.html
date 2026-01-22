@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="detail-container">
+    <h1>{{ character.naam }}</h1>
+    <p><strong>Type:</strong> {{ character.type }}</p>
+    {% if character.affiliatie %}<p><strong>Affiliatie:</strong> {{ character.affiliatie }}</p>{% endif %}
+    {% if character.god %}<p><strong>God:</strong> {{ character.god }}</p>{% endif %}
+    {% if character.cult %}<p><strong>Cult:</strong> {{ character.cult }}</p>{% endif %}
+    {% if character.relaties %}
+    <p><strong>Relaties:</strong></p>
+    <ul>
+        {% for rel in character.relaties %}
+        <li>{{ rel }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {% if character.vijand %}
+    <p><strong>Vijanden:</strong></p>
+    <ul>
+        {% for vijand in character.vijand %}
+        <li style="color:#ff4c4c;">{{ vijand }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    <a href="/" class="card-link" style="margin-top:1rem; display:block;">Terug naar startpagina</a>
+</div>
+{% endblock %}

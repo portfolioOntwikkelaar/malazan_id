@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 style="text-align:center; font-size:2.5rem; margin-bottom:2rem; color:#e2b842;">Personages, Goden & Genootschappen</h1>
+<div class="main-grid">
+    {% for char in characters %}
+    <div class="card">
+        <h2>{{ char.naam }}</h2>
+        <p><strong>Type:</strong> {{ char.type }}</p>
+        {% if char.affiliatie %}<p><strong>Affiliatie:</strong> {{ char.affiliatie }}</p>{% endif %}
+        {% if char.god %}<p><strong>God:</strong> {{ char.god }}</p>{% endif %}
+        {% if char.cult %}<p><strong>Cult:</strong> {{ char.cult }}</p>{% endif %}
+        {% if char.relaties %}
+        <p><strong>Relaties:</strong></p>
+        <ul>
+            {% for rel in char.relaties %}
+            <li>{{ rel }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% if char.vijand %}
+        <p><strong>Vijanden:</strong></p>
+        <ul>
+            {% for vijand in char.vijand %}
+            <li style="color:#ff4c4c;">{{ vijand }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        <a href="/character/{{ char.naam }}" class="card-link">Bekijk details</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
